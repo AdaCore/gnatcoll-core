@@ -23,11 +23,12 @@
 
 pragma Ada_2012;
 
-with Ada.Characters.Wide_Wide_Latin_1; use Ada.Characters.Wide_Wide_Latin_1;
 with Interfaces;                       use Interfaces;
 
-with GNAT.Encode_UTF8_String;
+with Ada.Characters.Wide_Wide_Latin_1; use Ada.Characters.Wide_Wide_Latin_1;
+
 with GNAT.Decode_UTF8_String;
+with GNAT.Encode_UTF8_String;
 
 with GNATCOLL.Strings;
 
@@ -35,19 +36,18 @@ package body GNATCOLL.JSON.Utility is
 
    use Ada.Strings.Unbounded;
 
-   To_Hex : constant array (Unsigned_16 range 0 .. 15) of Character :=
-     "0123456789ABCDEF";
-
    --------------------------------
    -- Escape_Non_Print_Character --
    --------------------------------
 
-   function Escape_Non_Print_Character
-     (C : Wide_Wide_Character) return String
+   function Escape_Non_Print_Character (C : Wide_Wide_Character) return String
    is
-      Code  : constant Unsigned_32 := Wide_Wide_Character'Pos (C);
-      Buf   : String (1 .. 12);
-      Last  : Natural := Buf'First - 1;
+      To_Hex : constant array (Unsigned_16 range 0 .. 15) of Character :=
+        "0123456789ABCDEF";
+
+      Code : constant Unsigned_32 := Wide_Wide_Character'Pos (C);
+      Buf  : String (1 .. 12);
+      Last : Natural := Buf'First - 1;
 
       procedure Append_Escaped (Code : Unsigned_16);
 
@@ -142,6 +142,7 @@ package body GNATCOLL.JSON.Utility is
       end loop;
 
       Append (Ret, '"');
+
       return Ret;
    end Escape_String;
 
